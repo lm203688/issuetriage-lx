@@ -1,0 +1,13 @@
+# Exclude from the packaged .vsix
+.git/
+.gitignore
+test/
+_shots/
+icons/
+product.json
+assets/screenshots/
+*.ps1
+*.py
+push.out
+push.err
+package-lock.json
