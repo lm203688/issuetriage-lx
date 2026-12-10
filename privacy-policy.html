@@ -1,0 +1,50 @@
+# Privacy Policy — IssueTriage
+
+**Effective date:** 2026-12-11
+**Contact:** support@lxstudio.app
+
+## 1. Overview
+
+IssueTriage is a Visual Studio Code extension that helps you triage GitHub issues. It runs a local rule engine and, optionally, an AI pass with your own API key. This Privacy Policy describes how IssueTriage handles your data.
+
+## 2. Data We Collect
+
+IssueTriage collects **no personal data** from your code or files. Data that may leave your device is limited to:
+
+- **Issue text you paste** (when you enable AI triage): sent directly from your machine to the Gemini provider you configure, using your own API key. We are not in the middle — there is no proxy, no relay, and no server between you and the provider. This is the only way your issue text leaves your device, and only because you asked for AI triage.
+- **Your Gemini API key**: stored only in local VS Code settings on your machine; used only for the direct call to the provider you configure; never uploaded to us.
+- **License key** (when activating Pro): sent as `{ "license": "..." }` via HTTPS POST to our license verification endpoint (`snapmark-license.463102527.workers.dev`).
+- **Purchase email**: recorded server-side by Paddle (our merchant-of-record) at the time of purchase; not accessed by IssueTriage.
+
+## 3. Data We Do NOT Collect
+
+- Source code content (your code stays on your machine; only the issue text you paste is sent to the provider you configure when you enable AI triage)
+- Issue content beyond the text you paste for a triage (v1 is read-only and never pulls from GitHub)
+- Email addresses (unless you explicitly provide them during purchase through Paddle)
+- Usage analytics, telemetry, or crash reports
+- IP addresses (the license Worker does not log them)
+
+## 4. Local Processing
+
+The local rule engine (labels, priority, repro steps, environment hints, @mentions) runs entirely on your machine. AI triage runs only when you set your own key and request it; the call is a direct HTTPS request to the provider you configure.
+
+## 5. Third-Party Services
+
+| Service | Purpose | Data shared |
+|---|---|---|
+| **Paddle** (paddle.com) | Payment processing & Merchant of Record | Purchase email, transaction ID (handled by Paddle per their privacy policy) |
+| **Cloudflare Workers** | License issuance & verification | License key string only (short-lived) |
+| **Gemini (Google)** | BYOK AI triage | Only the issue text you paste, sent directly from your machine with your own key |
+| **VS Code Marketplace** (marketplace.visualstudio.com) | Extension distribution | Standard marketplace metadata (extension name, version, publisher) |
+
+No third-party analytics or advertising services are used.
+
+## 6. Data Retention
+
+- License keys stored in Cloudflare KV are retained for audit purposes. IssueTriage Pro is a one-time buyout; there is no subscription, so a key does not expire by time — it is only marked `expired` if a refund or a replacement is issued. The record is not deleted.
+- Your Gemini API key is stored in local VS Code settings; you can clear it at any time.
+- No other persistent storage exists outside your VS Code instance.
+
+## 7. Contact
+
+Questions about this policy: support@lxstudio.app
