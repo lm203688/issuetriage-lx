@@ -1,0 +1,75 @@
+{
+  "name": "issuetriage-lx",
+  "displayName": "IssueTriage — GitHub Issue Triage",
+  "description": "Triage GitHub issues locally with your own AI key: labels, priority, repro steps and reply drafts. Read-only, MCP-callable.",
+  "version": "1.0.0",
+  "publisher": "LxStudio",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lm203688/issuetriage-lx.git"
+  },
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Other"],
+  "keywords": [
+    "issue",
+    "triage",
+    "github",
+    "labels",
+    "priority",
+    "mcp server",
+    "copilot",
+    "byok",
+    "ai"
+  ],
+  "activationEvents": [
+    "onCommand:issuetriage.triage",
+    "onCommand:issuetriage.batchTriage",
+    "onCommand:issuetriage.upgradeToPro",
+    "onCommand:issuetriage.activatePro"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "issuetriage.triage", "title": "IssueTriage: Triage Issue", "category": "IssueTriage" },
+      { "command": "issuetriage.batchTriage", "title": "IssueTriage: Batch Triage (Pro)", "category": "IssueTriage" },
+      { "command": "issuetriage.upgradeToPro", "title": "IssueTriage: Upgrade to Pro ($9, Phase 2)", "category": "IssueTriage" },
+      { "command": "issuetriage.activatePro", "title": "IssueTriage: Activate Pro License", "category": "IssueTriage" }
+    ],
+    "menus": {
+      "editor/context": [
+        { "command": "issuetriage.triage", "group": "issuetriage@1" }
+      ]
+    },
+    "configuration": {
+      "title": "IssueTriage",
+      "properties": {
+        "issuetriage.verifyEndpoint": {
+          "type": "string",
+          "default": "https://snapmark-license.463102527.workers.dev/verify",
+          "description": "License verification endpoint (Cloudflare Worker /verify)."
+        },
+        "issuetriage.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Your Gemini API key. Stored only in local settings; sent only to the provider you configure, never uploaded."
+        },
+        "issuetriage.model": {
+          "type": "string",
+          "default": "gemini-2.5-flash",
+          "description": "Gemini model id used for AI triage."
+        },
+        "issuetriage.tone": {
+          "type": "string",
+          "enum": ["neutral", "empathetic", "concise"],
+          "default": "neutral",
+          "description": "Reply-draft tone. Pro unlocks all three; Free uses neutral."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "mcp": "node ./mcp/server.js"
+  },
+  "dependencies": {}
+}
