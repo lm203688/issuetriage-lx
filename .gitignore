@@ -1,0 +1,5 @@
+# ignore for local checkouts
+node_modules/
+_shots/
+push.out
+push.err
