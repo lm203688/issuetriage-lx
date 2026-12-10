@@ -1,0 +1,10 @@
+{
+  "name": "IssueTriage",
+  "shortName": "IssueTriage",
+  "tagline": "GitHub issue triage with your own AI key",
+  "description": "Triage GitHub issues locally with your own API key: suggested labels, priority, repro steps and a reply draft. Read-only, MCP-callable, no proxy.",
+  "theme": "#334155",
+  "price": "9",
+  "currency": "USD",
+  "iconShape": "doc"
+}
