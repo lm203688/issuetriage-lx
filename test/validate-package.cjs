@@ -46,7 +46,7 @@ try {
 
 // no network dependency / no placeholder priceId
 const raw = fs.readFileSync(path.join(root, 'package.json'), 'utf8');
-ok('no placeholder priceId', !raw.includes('priceId'));
+ok('buyoutLink has real priceId', raw.includes('priceId=pri_01m9h8p0zkwwgrbcngdv7j6qap'));
 ok('dependencies empty (self-contained)', Object.keys(pkg.dependencies || {}).length === 0);
 
 // license + legal docs
