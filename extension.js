@@ -21,7 +21,7 @@
 const vscode = require('vscode');
 const { parseIssue, suggestLabels, suggestPriority, extractRepro, extractEnvironment, extractMentions, detectDuplicate, buildMarkdown } = require('./lib/triage');
 const { triageWithAI } = require('./lib/gemini');
-const { verifyLicense, readVerifyEndpoint, isPro, savePro } = require('./lib/license');
+const { verifyLicense, readVerifyEndpoint, readBuyoutLink, isPro, savePro } = require('./lib/license');
 
 const AI_SOFT_LIMIT = 5;
 const USAGE_KEY = 'issuetriage_ai_usage';
@@ -59,7 +59,7 @@ function activate(context) {
     }),
     vscode.commands.registerCommand('issuetriage.batchTriage', async () => {
       if (!isPro(context)) {
-        vscode.window.showInformationMessage('IssueTriage: batch triage is a Pro feature. Pro is a Phase 2 feature — coming soon.');
+        vscode.window.showInformationMessage('IssueTriage: batch triage is a Pro feature. Run "IssueTriage: Upgrade to Pro" to unlock it.');
         return;
       }
       const text = await readIssueText(true);
@@ -91,7 +91,9 @@ function activate(context) {
       vscode.window.showInformationMessage('IssueTriage: batch triaged ' + parts.length + ' issues.');
     }),
     vscode.commands.registerCommand('issuetriage.upgradeToPro', async () => {
-      vscode.window.showInformationMessage('IssueTriage Pro is a Phase 2 feature — coming soon. This release is free; the license system is in place.');
+      const link = readBuyoutLink((k, d) => vscode.workspace.getConfiguration('issuetriage').get(k, d));
+      vscode.env.openExternal(vscode.Uri.parse(link));
+      vscode.window.showInformationMessage('IssueTriage Pro is a one-time purchase. After checkout, run "IssueTriage: Activate Pro" and paste your license key.');
     }),
     vscode.commands.registerCommand('issuetriage.activatePro', async () => {
       if (isPro(context)) {
