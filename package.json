@@ -44,6 +44,11 @@
     "configuration": {
       "title": "IssueTriage",
       "properties": {
+        "issuetriage.buyoutLink": {
+          "type": "string",
+          "default": "https://snapmark-t3-checkout.pages.dev/?priceId=pri_01m9h8p0zkwwgrbcngdv7j6qap",
+          "description": "Paddle checkout link for the one-time Pro buyout."
+        },
         "issuetriage.verifyEndpoint": {
           "type": "string",
           "default": "https://snapmark-license.463102527.workers.dev/verify",
