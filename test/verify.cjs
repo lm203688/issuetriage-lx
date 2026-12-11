@@ -51,7 +51,7 @@ try {
   ok('pkg mcp script', pkg.scripts && pkg.scripts.mcp === 'node ./mcp/server.js');
   ok('pkg has triage cmd', pkg.contributes.commands.some((c) => c.command === 'issuetriage.triage'));
   ok('pkg has activatePro cmd', pkg.contributes.commands.some((c) => c.command === 'issuetriage.activatePro'));
-  ok('pkg no buyoutLink (no placeholder priceId)', !JSON.stringify(pkg).includes('priceId'));
+  ok('pkg buyoutLink has real priceId', JSON.stringify(pkg).includes('priceId=pri_01m9h8p0zkwwgrbcngdv7j6qap'));
   ok('pkg icon exists', fs.existsSync(path.join(root, pkg.icon || 'icon.png')));
   const apiKeyDesc = pkg.contributes.configuration.properties['issuetriage.apiKey'].description || '';
   ok('apiKey desc says local only', apiKeyDesc.toLowerCase().includes('local') && apiKeyDesc.toLowerCase().includes('never uploaded'));
