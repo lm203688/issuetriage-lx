@@ -1,0 +1,23 @@
+name: Publish Extension
+
+on:
+  workflow_dispatch:
+
+# Publishing is manual only. Re-publishing an already-published version makes
+# vsce fail with "already exists", which would turn every push run red.
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Package
+        run: npx --yes @vscode/vsce@latest package --no-dependencies
+      - name: Publish (OIDC trusted publishing)
+        run: npx --yes @vscode/vsce@latest publish --oidc --no-dependencies
